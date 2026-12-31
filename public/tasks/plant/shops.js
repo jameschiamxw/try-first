@@ -1,4 +1,4 @@
-// The three shop slots. Edit this file to change who appears.
+// The three shop slots. Edit this file to change who appears. Small and medium Singapore businesses only, no big chains.
 // image: put the shop's own photo in img/shops/ (16:9, about 960 x 540) once they agree, then point to it here.
 // paid: true shows a "Sponsored" label on that slot.
 export const SHOPS_CHECKED = '31 Dec 2026';
