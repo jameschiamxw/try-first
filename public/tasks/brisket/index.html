@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trim a beef brisket</title>
+<meta name="claude:search" content="A 3D browser game that teaches you to trim a whole beef brisket by doing it. You drag a knife to shave fat, draw straight cuts, flip the meat and get a score out of 100. It has a guided mode and a scored mode, a share card, and three Singapore butcher links. Also known as a brisket trimming simulator or butcher game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141a18">
+<meta name="description" content="Practise trimming a whole brisket in 3D before you cut a real one.">
+<meta property="og:title" content="Can you trim a brisket?">
+<meta property="og:description" content="Practise in 3D before you cut a real one. Scored out of 100.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%230f3b31%27/%3E%3Cpath d=%27M7 19c2-8 14-10 18-5s-3 9-9 9-10 0-9-4z%27 fill=%27%23ff6a45%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../shared/vendor/three.module.min.js"}}</script>
+</head>
+<body data-screen="start" data-set="butcher">
+<main id="stage" aria-label="3D cutting board">
+  <canvas id="view"></canvas>
+  <a class="homeBtn" href="../../index.html" aria-label="Home, all tasks"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg><span>Home</span></a>
+  <div id="hud">
+    <div class="tools">
+      <button id="undo" aria-label="Undo last cut" title="Undo last cut"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4.5 9H14a5 5 0 0 1 0 10H9"/></svg></button>
+      <button id="turn" aria-label="Turn the board" title="Turn the board"><svg viewBox="0 0 24 24"><path d="M4 11c0-2 3.600-3.500 8-3.500s8 1.500 8 3.500-3.600 3.500-8 3.500M14.500 11.500 11.500 14.500l3 3"/></svg></button>
+      <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 10 4 4m0-4-4 4"/></svg></button>
+    </div>
+    <dl class="stats"><div><dt>Brisket</dt><dd id="kg"></dd></div><div><dt>Trimmed off</dt><dd id="off"></dd></div><div><dt>Time</dt><dd id="clock"></dd></div></dl>
+  </div>
+  <div id="blade" role="group" aria-label="Turn the blade">
+    <button id="follow" title="Let the blade follow your drag" hidden>Auto</button>
+    <button id="bl" aria-label="Turn blade left (Q)" title="Turn blade left (Q)"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M6.5 3v4.2h4.2"/></svg></button><span>Turn blade</span><button id="br" aria-label="Turn blade right (E)" title="Turn blade right (E)"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.2h-4.2"/></svg></button>
+  </div>
+  <div id="probe" hidden></div>
+  <p id="coach" role="status" aria-live="polite" hidden></p>
+  <p id="load">Bringing the brisket out of the fridge.</p>
+</main>
+
+<section id="start" class="panel">
+  <h1>Trim a beef brisket</h1>
+  <p class="lead">Practise here before you cut a real one. Shave the fat, square the sides, flip it, and see what your butcher would say.</p>
+  <p id="beat" class="beat" hidden></p>
+  <button id="learn" class="primary">Teach me, step by step</button>
+  <button id="solo" class="second">Score me, no hints</button>
+  <p class="small">4 steps, about 5 minutes. Drag on the meat to cut. Drag on the board to look around.</p>
+</section>
+
+<section id="play" class="panel">
+  <ol id="dots" aria-label="Steps"></ol>
+  <div class="say"><h2 id="title"></h2><p id="how"></p></div>
+  <div class="ctl">
+    <label id="depthBox"><span>Blade depth <output id="depthOut"></output></span><input id="depth" type="range" min="1" max="12" step="1"></label>
+    <label id="tiltBox"><span>Blade tilt <output id="tiltOut">Flat</output></span><input id="tilt" type="range" min="-30" max="30" step="5" value="0"></label>
+    <div id="bar" role="progressbar" aria-label="Step progress" aria-valuemin="0" aria-valuemax="100"><i></i><span></span></div>
+    <button id="next" class="primary"></button>
+  </div>
+</section>
+
+<section id="verdict" class="panel">
+  <div class="stampRow"><div id="stamp"><b id="score">0</b><span>out of 100</span></div><div><h2 id="rank"></h2><p id="line"></p></div></div>
+  <div id="parts"></div>
+  <p id="fix" class="fix"></p>
+  <button id="peek" class="second" aria-pressed="false">Show me what I missed</button>
+  <div class="share">
+    <h3>Show it off</h3>
+    <img id="card" alt="Your share card, with your trimmed brisket and score">
+    <button id="shareBtn" class="primary">Share my card</button>
+    <div class="links"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="tg" target="_blank" rel="noopener">Telegram</a><a id="xx" target="_blank" rel="noopener">X</a><a id="fb" target="_blank" rel="noopener">Facebook</a><button id="copy">Copy caption</button></div>
+    <p id="shareNote" class="small" role="status"></p>
+  </div>
+  <div class="shops">
+    <h3>Rather leave it to someone else?</h3>
+    <p class="small">Three Singapore shops with an easier way.</p>
+    <div id="shopList"></div>
+    <p class="small" id="shopNote"></p>
+  </div>
+  <div class="more"><h3>Try another task</h3><div id="moreList"></div>
+  <a class="all" href="../../index.html"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>All tasks</a>
+  </div>
+  <button id="again" class="second">Trim another one</button>
+  <p class="small">Practice only. With a real knife, cut away from your hand, and wash up after raw meat.</p>
+</section>
+<script type="module" src="main.js"></script>
+</body>
+</html>

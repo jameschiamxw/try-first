@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try First</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfe0d6">
+<meta name="description" content="Gut a fish, sharpen a knife, rescue a snapped cork. Have a go in 3D, right in your browser.">
+<meta property="og:title" content="Mess it up here first">
+<meta property="og:description" content="Real jobs to try in 3D. Do every step yourself and see what you score out of 100.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f3b31'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23ff6a45' stroke-width='4.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="shared/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div id="site">
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" data-brand>Try First</a>
+    <nav aria-label="Main"><a href="#tasks">Tasks</a><a href="#about">About us</a><a href="#shops">For shops</a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="words wrap">
+      <h1><span class="w"><span style="--i:0">Mess</span></span> <span class="w"><span style="--i:1">it</span></span> <span class="w"><span style="--i:2">up</span></span> <span class="w"><span style="--i:3">here</span></span> <span class="w"><span style="--i:4">first.</span></span></h1>
+      <p>Ever gutted a fish? Rescued a snapped cork? Have a go in 3D, right in your browser. All you can hurt is your score.</p>
+      <a class="primary" href="#tasks">Find something to try <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <div class="field" aria-hidden="true">
+      <div class="thing live" data-d="1.1" data-play="brisket" style="--x:13%;--y:76%;--w:31%;--mx:28%;--my:79%;--mw:64%;--r:-9deg;--i:0"><img src="art/cut-brisket.webp" alt="" draggable="false"><b>Trim a beef brisket</b></div>
+      <div class="thing live" data-d="1.5" data-play="fish" style="--x:87%;--y:33%;--w:15%;--mx:82%;--my:42%;--mw:38%;--r:14deg;--i:1"><img src="art/cut-fish.webp" alt="" draggable="false"><b>Gut a whole fish</b></div>
+      <div class="thing live" data-d="0.7" data-play="phone" style="--x:10%;--y:25%;--w:13%;--mx:16%;--my:28%;--mw:31%;--r:-4deg;--i:2"><img src="art/cut-phone.webp" alt="" draggable="false"><b>Fit a screen protector</b></div>
+      <div class="thing live" data-d="1.2" data-play="plant" style="--x:84%;--y:91%;--w:20%;--mx:82%;--my:87%;--mw:36%;--r:0deg;--i:3"><img src="art/cut-plant.webp" alt="" draggable="false"><b>Repot a houseplant</b></div>
+      <div class="thing live" data-d="1.8" data-play="button" style="--x:70%;--y:16%;--w:9%;--mx:52%;--my:21%;--mw:21%;--r:0deg;--i:4"><img src="art/cut-button.webp" alt="" draggable="false"><b>Sew on a button</b></div>
+      <div class="thing live desk" data-d="1.3" data-play="knife" style="--x:49%;--y:96%;--w:17%;--mx:0%;--my:0%;--mw:0%;--r:0deg;--i:5"><img src="art/cut-knife.webp" alt="" draggable="false"><b>Sharpen a kitchen knife</b></div>
+      <div class="thing live desk" data-d="1" data-play="wall" style="--x:99.5%;--y:63%;--w:13%;--mx:0%;--my:0%;--mw:0%;--r:0deg;--i:6"><img src="art/cut-scraper.webp" alt="" draggable="false"><b>Patch a hole in a wall</b></div>
+    </div>
+  </section>
+
+  <section id="tasks" class="wrap">
+    <div class="bar"><h2>What could you pull off?</h2><div id="filters" role="group" aria-label="Show tasks for"></div></div>
+    <ul id="grid"></ul>
+    <p id="count" class="small" role="status"></p>
+  </section>
+
+  <section id="about">
+    <img class="spin" src="art/cut-button-big.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 class="big rise">The quickest way to learn is to have a go.</h2>
+      <div class="cols rise">
+        <p>You can watch ten videos on gutting a fish and still freeze at the sink. So <span data-brand>Try First</span> skips the lecture and hands you the knife. Or the needle. Or the plunger. Make your move, see what happens, and go again until it clicks.</p>
+        <p>And if things get tough? No shame in it. We link you up with suppliers in Singapore who can take it from there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap two">
+      <div class="demo rise" id="demo">
+        <div class="cutaway" aria-hidden="true"><div class="meat"></div><div class="fat"></div><div class="goal"><span>6 mm</span></div><img src="art/cut-knife.webp" alt=""></div>
+        <div class="read"><label for="trim">Go on, trim the fat</label><output id="mm" for="trim">22 mm</output></div>
+        <input type="range" id="trim" min="0" max="22" value="0" step="1" style="--p:0%" aria-describedby="verdict">
+        <p id="verdict" role="status">Slide the knife down. Can you stop at 6&nbsp;mm?</p>
+      </div>
+      <div>
+        <h2 class="rise">How it goes</h2>
+        <ol class="how">
+          <li class="rise"><b>First, we hold your hand</b><span>We point, you do. Hold the knife, choose how deep it cuts, and find out what is hiding underneath.</span></li>
+          <li class="rise"><b>Then we let go</b><span>No hints, any order, all the mistakes you like. You get a score out of 100 and the truth about where it went wrong.</span></li>
+          <li class="rise"><b>Now brag, or bail</b><span>Send your score to a friend and dare them to beat it. Or bail: every task ends with three Singapore shops that can do the real thing for you.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="shops">
+    <div class="wrap two">
+      <div class="rise">
+        <h2>Do you do this for real?</h2>
+        <p>Some people will finish a task and think: never again. That is your moment. Every task ends with three Singapore shops that can do the job, and we are opening those spots to shops like yours.</p>
+        <p>After all, nobody values a fishmonger more than someone who has just tried to gut a fish.</p>
+        <!-- PLACEHOLDER: replace with a real contact link -->
+        <div class="todo"><b>Placeholder: how to reach us</b><p>An email address or WhatsApp number for shops goes here.</p></div>
+      </div>
+      <div class="slot rise" role="group" aria-label="Example of a listing">
+        <h3>Rather leave it to someone else?</h3>
+        <div class="you"><b>Your shop here</b><em>Sponsored</em><p>What you do and what it costs, in one line.</p><span>See your offer <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></div>
+        <div><b>Second shop</b></div>
+        <div><b>Third shop</b></div>
+        <p class="small">What people see right after they finish a task.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top" data-brand>Try First</a><p>This is only practice. Real blades, tools and water bite back, so take care, and call a licensed professional when the job needs one.</p></div></footer>
+</div>
+<div id="game" hidden></div>
+<script type="module" src="home.js"></script>
+</body>
+</html>

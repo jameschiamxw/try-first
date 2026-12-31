@@ -1,0 +1,8 @@
+body[data-screen=play] #view{cursor:grab}
+#depth{background:linear-gradient(90deg,var(--mint),var(--mint)) center/100% 10px no-repeat;border-radius:5px}
+#tilt{background:linear-gradient(90deg,var(--soft),var(--soft)) center/100% 10px no-repeat;border-radius:5px}#tilt.marked{background:linear-gradient(90deg,#0000 40%,#7fb79c 40% 57%,#0000 57%) center/100% 10px no-repeat,linear-gradient(90deg,var(--soft),var(--soft)) center/100% 10px no-repeat}
+#probe{transition:background .2s,color .2s}#probe.good{background:var(--mint)}#probe.off{background:var(--bad);color:#fff}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#depthBox,#tiltBox{width:132px}#bar{display:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){#depthBox[hidden]+#tiltBox{grid-column:1/-1}}
+/* two sliders need their own row on a wide screen too */
+@media(min-width:1241px) and (min-height:561px){body[data-screen=play] #play{grid-template-columns:auto minmax(0,1fr)}.ctl{grid-column:1/-1}#depthBox,#tiltBox,#bar{flex:1}#next{flex:none}}

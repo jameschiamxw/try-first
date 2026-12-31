@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cook perfect jasmine rice</title>
+<meta name="claude:search" content="A realistic 3D browser game that teaches you to cook plain jasmine rice in a rice cooker. You level the measuring cup, swirl the rice until the water turns milky, pour it off without losing grains, fill to the line in the pot, dry the pot, press cook, let the rice rest with the lid on, and fluff it. The rice comes out dry, fluffy or mushy depending on your water. Guided and scored modes, a share card, and three Singapore shop links.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c9b48f">
+<meta name="description" content="Practise cooking rice in 3D. Get the water wrong here, not at dinner.">
+<meta property="og:title" content="Can you cook rice without messing it up?">
+<meta property="og:description" content="Wash, fill, rest and fluff a pot of jasmine rice in 3D. Scored out of 100.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%230f3b31%27/%3E%3Cpath d=%27M6 15h20c0 6-4 10-10 10S6 21 6 15zM9 13c1-4 4-6 7-6s6 2 7 6z%27 fill=%27%23ff6a45%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../shared/vendor/three.module.min.js"}}</script>
+</head>
+<body data-screen="start">
+<main id="stage" aria-label="3D kitchen counter with a rice cooker, a pot and jasmine rice">
+  <canvas id="view"></canvas>
+  <a class="homeBtn" href="../../index.html" aria-label="Home, all tasks"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg><span>Home</span></a>
+  <div id="hud">
+    <div class="tools">
+      <button id="turn" aria-label="Turn the view" title="Turn the view"><svg viewBox="0 0 24 24"><path d="M4 11c0-2 3.600-3.500 8-3.500s8 1.500 8 3.500-3.600 3.500-8 3.500M14.500 11.500 11.500 14.500l3 3"/></svg></button>
+      <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 10 4 4m0-4-4 4"/></svg></button>
+    </div>
+    <dl class="stats"><div><dt id="statName"></dt><dd id="stat"></dd></div><div><dt>Time</dt><dd id="clock"></dd></div></dl>
+  </div>
+  <p id="coach" role="status" aria-live="polite" hidden></p>
+  <p id="load">Setting the counter.</p>
+</main>
+
+<section id="start" class="panel">
+  <h1>Cook perfect jasmine rice</h1>
+  <p class="lead">Two cups of rice, one rice cooker. Get the water right and it comes out soft and separate. Get it wrong and it is porridge.</p>
+  <p id="beat" class="beat" hidden></p>
+  <button id="learn" class="primary">Teach me, step by step</button>
+  <button id="solo" class="second">Score me, no hints</button>
+  <p class="small">8 steps, about 3 minutes. Every step works by dragging, or with one button.</p>
+</section>
+
+<section id="play" class="panel">
+  <ol id="dots" aria-label="Steps"></ol>
+  <div class="say"><h2 id="title"></h2><p id="how"></p></div>
+  <div class="ctl">
+    <button id="back" class="hold" hidden>Take some out</button>
+    <button id="act" class="hold"></button>
+    <div id="bar" role="progressbar" aria-label="Step progress" aria-valuemin="0" aria-valuemax="100"><i></i><span></span></div>
+    <button id="next" class="primary"></button>
+  </div>
+</section>
+
+<section id="verdict" class="panel">
+  <div class="stampRow"><div id="stamp"><b id="score">0</b><span>out of 100</span></div><div><h2 id="rank"></h2><p id="line"></p></div></div>
+  <div id="parts"></div>
+  <p id="fix" class="fix"></p>
+  <div class="share">
+    <h3>Show it off</h3>
+    <img id="card" alt="Your share card, with your bowl of rice and score">
+    <button id="shareBtn" class="primary">Share my card</button>
+    <div class="links"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="tg" target="_blank" rel="noopener">Telegram</a><a id="xx" target="_blank" rel="noopener">X</a><a id="fb" target="_blank" rel="noopener">Facebook</a><button id="copy">Copy caption</button></div>
+    <p id="shareNote" class="small" role="status"></p>
+  </div>
+  <div class="shops">
+    <h3>Hungry already?</h3>
+    <p class="small">Three Singapore shops with an easier way.</p>
+    <div id="shopList"></div>
+    <p class="small" id="shopNote"></p>
+  </div>
+  <div class="more"><h3>Try another task</h3><div id="moreList"></div>
+  <a class="all" href="../../index.html"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>All tasks</a>
+  </div>
+  <button id="again" class="second">Cook another pot</button>
+  <p class="small">Practice only. This teaches white jasmine rice in a basic rice cooker, using the cup that came with it. Lines and timings differ between models, so check your manual. Unplug the cooker before you clean it, and keep your face and hands away from the steam. Do not leave cooked rice sitting out: keep it hot, at 60°C or above, or chill it soon and reheat it once until steaming.</p>
+</section>
+<script type="module" src="main.js"></script>
+</body>
+</html>

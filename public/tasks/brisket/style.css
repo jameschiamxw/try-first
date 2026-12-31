@@ -1,0 +1,3 @@
+body[data-screen=play] #view{cursor:crosshair}
+#view.holding,body[data-screen=play] #view.holding{cursor:none!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){.stats div:first-child{display:none}.stats div:nth-child(2){border:0}}

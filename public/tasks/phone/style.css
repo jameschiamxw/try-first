@@ -1,0 +1,10 @@
+#stage{background:#d9d4ca}#load{background:#1d2b2a}
+#view.holding,body[data-screen=play] #view.holding{cursor:none!important}
+.fits{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:16px;padding:14px 18px;margin-bottom:var(--s3);line-height:1.4}.fits svg{margin-top:1px}
+#start .fits+button{margin-top:0}
+#rings{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#rings i{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #14211d66,inset 0 0 0 1.5px #14211d66}
+#rings i.small{width:30px;height:30px;margin:-15px;border-width:2px}
+@media(prefers-reduced-motion:no-preference){@keyframes ring{0%{scale:.7;opacity:0}35%{opacity:1}100%{scale:1.25;opacity:0}}#rings i{animation:ring 1.5s ease-out infinite}#rings i.small{animation-duration:2s}}
+@media(max-width:760px),(max-aspect-ratio:1/1){#depthBox{grid-column:1/-1}.fits{padding:12px 14px;font-size:16px;margin-bottom:var(--s2)}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#depthBox{width:176px}.say p{max-width:46ch}}

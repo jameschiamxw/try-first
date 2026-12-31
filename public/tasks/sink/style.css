@@ -1,0 +1,6 @@
+#stage,#load{background:#cfc8ba}#load{color:var(--ink)}
+body[data-screen=play] #view.near{cursor:pointer}
+.hold{white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--mint)}.hold.down{background:var(--pine);color:#fff}
+@media(hover:hover){.hold:hover{background:#b9d2c4}.hold.down:hover{background:var(--pine)}}
+#bar.hot i{background:#e9b3a4}
+@media(max-width:760px),(max-aspect-ratio:1/1){#act{grid-column:1/-1}#back:not([hidden])+#act{grid-column:auto}#bar[hidden]+#next{grid-column:1/-1}}

@@ -1,0 +1,3 @@
+body[data-screen=play] #view{cursor:grab}
+#view.holding,body[data-screen=play] #view.holding{cursor:none!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){#depthBox{grid-column:1/-1}}
