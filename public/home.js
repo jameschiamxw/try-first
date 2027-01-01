@@ -10,7 +10,7 @@ const groups = ['All', ...new Set(TASKS.map(t => t.group))]; let group = 'All';
 $('filters').innerHTML = '<i id="pill" aria-hidden="true"></i>' + groups.map(g => `<button type="button" aria-pressed="${g === group}">${esc(g)}</button>`).join('');
 $('grid').innerHTML = [...TASKS].sort((a, b) => !!b.live - !!a.live).map(t => { const pic = `<div class="pic"><img src="art/${t.id}.jpg" width="1120" height="840" alt="" loading="lazy">${t.live && learners(t.id) ? `<span class="learned"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>${learners(t.id).toLocaleString('en-SG')} ${learners(t.id) === 1 ? 'person has' : 'people have'} learned this</span>` : ''}</div>`;
   // every card has the same four parts: picture, title, one line, then a foot
-  const [title, foot] = t.live ? [`<a href="tasks/${t.id}/index.html" data-id="${t.id}">${esc(t.name)}</a>`, `<span>About ${t.minutes} minutes</span><i class="play" aria-hidden="true">Try it ${ARROW}</i>`] : [esc(t.name), '<span>Coming soon</span>'];
+  const [title, foot] = t.live ? [`<a href="/${t.id}" data-id="${t.id}">${esc(t.name)}</a>`, `<span>About ${t.minutes} minutes</span><i class="play" aria-hidden="true">Try it ${ARROW}</i>`] : [esc(t.name), '<span>Coming soon</span>'];
   return `<li${t.live ? ' class="live"' : ''} data-t="${t.id}">${pic}<h3>${title}</h3><p>${esc(t.line || '')}</p><div class="foot">${foot}</div></li>`; }).join('');
 const cards = all('li', $('grid')), taskOf = li => TASKS.find(t => t.id === li.dataset.t);
 

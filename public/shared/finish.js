@@ -26,7 +26,7 @@ export function finish({ id, shops, note, caption }) {
       total = n;
       $('shopList').innerHTML = cards; offer(cards, note);
       $('shopNote').textContent = note; const more = TASKS.filter(t => t.live && t.id !== id).slice(0, 3);
-      $('moreList').innerHTML = more.map(t => `<a href="../${t.id}/index.html" data-id="${t.id}"><img src="../../art/${t.id}.jpg" alt=""><div><b>${esc(t.name)}</b><span>About ${t.minutes} minutes</span></div></a>`).join('');
+      $('moreList').innerHTML = more.map(t => `<a href="/${t.id}" data-id="${t.id}"><img src="../../art/${t.id}.jpg" alt=""><div><b>${esc(t.name)}</b><span>About ${t.minutes} minutes</span></div></a>`).join('');
       if (framed) for (const a of $('moreList').children) a.onclick = e => { e.preventDefault(); go(a.dataset.id); };
     },
     async card(canvas, n) {
